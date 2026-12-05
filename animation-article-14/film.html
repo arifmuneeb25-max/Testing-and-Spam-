@@ -1,0 +1,96 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Article 14: انسانی وقار</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<script src="timeline.js"></script>
+<script src="assets/sprites/meta.js"></script>
+<script src="lib.js"></script>
+<script src="shots/01.js"></script>
+<script src="shots/02.js"></script>
+<script src="shots/03.js"></script>
+<script src="shots/04.js"></script>
+<script src="shots/05.js"></script>
+<script>
+window.FILM = FILM;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+const SCENE_FN = [scene1, typeof scene2 === 'function' ? scene2 : null, typeof scene3 === 'function' ? scene3 : null,
+  typeof scene4 === 'function' ? scene4 : null, typeof scene5 === 'function' ? scene5 : null];
+
+function drawScene(i, t) {
+  const fn = SCENE_FN[i];
+  ctx.save(); ctx.fillStyle = '#FBF1DF'; ctx.fillRect(0, 0, W, H);
+  if (fn) fn(ctx, t); ctx.restore();
+}
+
+// Page turn between scenes: the old page lifts at the left edge and sweeps right, the new scene lies under it.
+function pageTurn(i, t, p) {
+  drawScene(i, t);
+  const e = easeInOut(p), edge = -260 + e * (W + 520), curl = 260 * Math.sin(Math.PI * e) + 40;
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(-10, -10); ctx.lineTo(edge + 40, -10); ctx.quadraticCurveTo(edge - 50, H / 2, edge + 40, H + 10); ctx.lineTo(-10, H + 10); ctx.closePath(); ctx.clip();
+  drawScene(i + 1, t);
+  const sh = ctx.createLinearGradient(edge - 180, 0, edge + 40, 0);
+  sh.addColorStop(0, 'rgba(60,35,20,0)'); sh.addColorStop(1, 'rgba(60,35,20,0.35)');
+  ctx.fillStyle = sh; ctx.fillRect(edge - 180, 0, 230, H);
+  ctx.restore();
+  // the lifted page (its back is plain paper with a soft fold shade)
+  ctx.save();
+  ctx.beginPath(); ctx.moveTo(edge + 40, -10); ctx.quadraticCurveTo(edge - 50, H / 2, edge + 40, H + 10);
+  ctx.lineTo(edge + 40 + curl, H + 10); ctx.quadraticCurveTo(edge + curl * 0.75, H / 2, edge + 40 + curl, -10); ctx.closePath();
+  const pg = ctx.createLinearGradient(edge, 0, edge + curl + 40, 0);
+  pg.addColorStop(0, '#e9dcc4'); pg.addColorStop(0.55, '#fbf3e3'); pg.addColorStop(1, '#efe2c9');
+  ctx.fillStyle = pg; ctx.fill();
+  ctx.strokeStyle = 'rgba(90,62,46,0.45)'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.restore();
+  const sh2 = ctx.createLinearGradient(edge + 40 + curl, 0, edge + curl + 160, 0);
+  sh2.addColorStop(0, 'rgba(60,35,20,0.25)'); sh2.addColorStop(1, 'rgba(60,35,20,0)');
+  ctx.fillStyle = sh2; ctx.fillRect(edge + 40 + curl * 0.75, 0, 200, H);
+}
+
+function draw(f) {
+  const t = f / FILM.fps, k = canvas.width / FILM.width;
+  ctx.setTransform(k, 0, 0, k, 0, 0);
+  let i = SCENES.findIndex((s) => t >= s.start && t < s.end); if (i < 0) i = SCENES.length - 1;
+  const half = TURN / 2;
+  if (i < SCENES.length - 1 && t >= SCENES[i].end - half) pageTurn(i, t, (t - (SCENES[i].end - half)) / TURN);
+  else if (i > 0 && t < SCENES[i].start + half) pageTurn(i - 1, t, (t - (SCENES[i].start - half)) / TURN);
+  else drawScene(i, t);
+  // paper over everything, fixed in place
+  ctx.save(); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 0.55; ctx.drawImage(PAPER, 0, 0); ctx.restore();
+  ctx.save(); ctx.globalAlpha = 0.35; ctx.drawImage(PAPER, 0, 0); ctx.restore();
+  // end: settle onto the paper
+  const fe = ramp(t, 59.2, 59.95); if (fe > 0) { ctx.fillStyle = `rgba(251,241,223,${fe})`; ctx.fillRect(0, 0, W, H); }
+}
+
+window.ready = (async () => {
+  const font = new FontFace('Nastaliq', 'url(assets/nastaliq-700.woff2)', { weight: '700' });
+  const font4 = new FontFace('Nastaliq', 'url(assets/nastaliq-400.woff2)', { weight: '400' });
+  await Promise.all([font.load(), font4.load()]); document.fonts.add(font); document.fonts.add(font4);
+  await loadSprites();
+  buildPaper(); buildS1();
+  if (typeof buildS2 === 'function') buildS2();
+  if (typeof buildS3 === 'function') buildS3();
+  if (typeof buildS4 === 'function') buildS4();
+  if (typeof buildS5 === 'function') buildS5();
+})();
+window.seek = async (f) => { await window.ready; draw(f); };
+
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize();
+if (!location.search.includes('render=1')) {
+  window.addEventListener('resize', resize);
+  let f = 0;
+  window.ready.then(() => { const loop = () => { draw(f); f = (f + 1) % FILM.frames; requestAnimationFrame(loop); }; requestAnimationFrame(loop); });
+}
+</script>
+</body>
+</html>

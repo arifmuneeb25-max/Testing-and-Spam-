@@ -1,0 +1,408 @@
+{
+ "ali": [
+  {
+   "file": "ali_0.png",
+   "kind": "body",
+   "w": 291,
+   "h": 900,
+   "foot": 0.9622833843017329
+  },
+  {
+   "file": "ali_1.png",
+   "kind": "body",
+   "w": 280,
+   "h": 900,
+   "foot": 0.960204081632653
+  },
+  {
+   "file": "ali_2.png",
+   "kind": "body",
+   "w": 216,
+   "h": 900,
+   "foot": 0.9801670146137788
+  },
+  {
+   "file": "ali_3.png",
+   "kind": "body",
+   "w": 296,
+   "h": 900,
+   "foot": 0.9762641898864809
+  },
+  {
+   "file": "ali_4.png",
+   "kind": "bust",
+   "w": 326,
+   "h": 421,
+   "foot": null
+  },
+  {
+   "file": "ali_5.png",
+   "kind": "bust",
+   "w": 328,
+   "h": 422,
+   "foot": null
+  },
+  {
+   "file": "ali_6.png",
+   "kind": "bust",
+   "w": 322,
+   "h": 411,
+   "foot": null
+  },
+  {
+   "file": "ali_7.png",
+   "kind": "bust",
+   "w": 362,
+   "h": 425,
+   "foot": null
+  }
+ ],
+ "sana": [
+  {
+   "file": "sana_0.png",
+   "kind": "body",
+   "w": 291,
+   "h": 900,
+   "foot": 0.9573604060913705
+  },
+  {
+   "file": "sana_1.png",
+   "kind": "body",
+   "w": 292,
+   "h": 900,
+   "foot": 0.9553752535496958
+  },
+  {
+   "file": "sana_2.png",
+   "kind": "body",
+   "w": 236,
+   "h": 900,
+   "foot": 0.9680741503604532
+  },
+  {
+   "file": "sana_3.png",
+   "kind": "body",
+   "w": 291,
+   "h": 900,
+   "foot": 0.970164609053498
+  },
+  {
+   "file": "sana_4.png",
+   "kind": "bust",
+   "w": 319,
+   "h": 417,
+   "foot": null
+  },
+  {
+   "file": "sana_5.png",
+   "kind": "bust",
+   "w": 319,
+   "h": 413,
+   "foot": null
+  },
+  {
+   "file": "sana_6.png",
+   "kind": "bust",
+   "w": 318,
+   "h": 417,
+   "foot": null
+  },
+  {
+   "file": "sana_7.png",
+   "kind": "bust",
+   "w": 342,
+   "h": 415,
+   "foot": null
+  }
+ ],
+ "bilal": [
+  {
+   "file": "bilal_0.png",
+   "kind": "body",
+   "w": 327,
+   "h": 900,
+   "foot": 0.9627329192546584
+  },
+  {
+   "file": "bilal_1.png",
+   "kind": "body",
+   "w": 295,
+   "h": 900,
+   "foot": 0.9578189300411523
+  },
+  {
+   "file": "bilal_2.png",
+   "kind": "body",
+   "w": 190,
+   "h": 900,
+   "foot": 0.9758403361344538
+  },
+  {
+   "file": "bilal_3.png",
+   "kind": "body",
+   "w": 331,
+   "h": 900,
+   "foot": 0.9758403361344538
+  },
+  {
+   "file": "bilal_4.png",
+   "kind": "bust",
+   "w": 362,
+   "h": 411,
+   "foot": null
+  },
+  {
+   "file": "bilal_5.png",
+   "kind": "bust",
+   "w": 365,
+   "h": 421,
+   "foot": null
+  },
+  {
+   "file": "bilal_6.png",
+   "kind": "bust",
+   "w": 382,
+   "h": 420,
+   "foot": null
+  },
+  {
+   "file": "bilal_7.png",
+   "kind": "bust",
+   "w": 387,
+   "h": 421,
+   "foot": null
+  }
+ ],
+ "amma": [
+  {
+   "file": "amma_0.png",
+   "kind": "body",
+   "w": 305,
+   "h": 900,
+   "foot": 0.9622833843017329
+  },
+  {
+   "file": "amma_1.png",
+   "kind": "body",
+   "w": 293,
+   "h": 900,
+   "foot": 0.960204081632653
+  },
+  {
+   "file": "amma_2.png",
+   "kind": "body",
+   "w": 232,
+   "h": 900,
+   "foot": 0.9771547248182763
+  },
+  {
+   "file": "amma_3.png",
+   "kind": "body",
+   "w": 310,
+   "h": 900,
+   "foot": 0.9771309771309772
+  },
+  {
+   "file": "amma_4.png",
+   "kind": "bust",
+   "w": 325,
+   "h": 421,
+   "foot": null
+  },
+  {
+   "file": "amma_5.png",
+   "kind": "bust",
+   "w": 323,
+   "h": 422,
+   "foot": null
+  },
+  {
+   "file": "amma_6.png",
+   "kind": "bust",
+   "w": 330,
+   "h": 415,
+   "foot": null
+  },
+  {
+   "file": "amma_7.png",
+   "kind": "bust",
+   "w": 411,
+   "h": 419,
+   "foot": null
+  }
+ ],
+ "abba": [
+  {
+   "file": "abba_0.png",
+   "kind": "body",
+   "w": 301,
+   "h": 900,
+   "foot": 0.9629248197734295
+  },
+  {
+   "file": "abba_1.png",
+   "kind": "body",
+   "w": 281,
+   "h": 900,
+   "foot": 0.9588477366255144
+  },
+  {
+   "file": "abba_2.png",
+   "kind": "body",
+   "w": 189,
+   "h": 900,
+   "foot": 0.976890756302521
+  },
+  {
+   "file": "abba_3.png",
+   "kind": "body",
+   "w": 301,
+   "h": 900,
+   "foot": 0.9759162303664921
+  },
+  {
+   "file": "abba_4.png",
+   "kind": "bust",
+   "w": 364,
+   "h": 415,
+   "foot": null
+  },
+  {
+   "file": "abba_5.png",
+   "kind": "bust",
+   "w": 353,
+   "h": 418,
+   "foot": null
+  },
+  {
+   "file": "abba_6.png",
+   "kind": "bust",
+   "w": 356,
+   "h": 405,
+   "foot": null
+  },
+  {
+   "file": "abba_7.png",
+   "kind": "bust",
+   "w": 364,
+   "h": 413,
+   "foot": null
+  }
+ ],
+ "police": [
+  {
+   "file": "police_0.png",
+   "kind": "body",
+   "w": 329,
+   "h": 900,
+   "foot": 0.9616580310880829
+  },
+  {
+   "file": "police_1.png",
+   "kind": "body",
+   "w": 293,
+   "h": 900,
+   "foot": 0.9557157569515963
+  },
+  {
+   "file": "police_2.png",
+   "kind": "body",
+   "w": 187,
+   "h": 900,
+   "foot": 0.9757894736842105
+  },
+  {
+   "file": "police_3.png",
+   "kind": "body",
+   "w": 322,
+   "h": 900,
+   "foot": 0.9747899159663865
+  },
+  {
+   "file": "police_4.png",
+   "kind": "bust",
+   "w": 364,
+   "h": 404,
+   "foot": null
+  },
+  {
+   "file": "police_5.png",
+   "kind": "bust",
+   "w": 365,
+   "h": 409,
+   "foot": null
+  },
+  {
+   "file": "police_6.png",
+   "kind": "bust",
+   "w": 403,
+   "h": 430,
+   "foot": null
+  },
+  {
+   "file": "police_7.png",
+   "kind": "bust",
+   "w": 352,
+   "h": 403,
+   "foot": null
+  }
+ ],
+ "detainee": [
+  {
+   "file": "detainee_0.png",
+   "kind": "body",
+   "w": 287,
+   "h": 900,
+   "foot": 0.960285132382892
+  },
+  {
+   "file": "detainee_1.png",
+   "kind": "body",
+   "w": 495,
+   "h": 900,
+   "foot": 0.9548717948717949
+  },
+  {
+   "file": "detainee_2.png",
+   "kind": "body",
+   "w": 457,
+   "h": 900,
+   "foot": 0.9737945492662474
+  },
+  {
+   "file": "detainee_3.png",
+   "kind": "body",
+   "w": 294,
+   "h": 900,
+   "foot": 0.970164609053498
+  },
+  {
+   "file": "detainee_4.png",
+   "kind": "bust",
+   "w": 343,
+   "h": 424,
+   "foot": null
+  },
+  {
+   "file": "detainee_5.png",
+   "kind": "bust",
+   "w": 331,
+   "h": 424,
+   "foot": null
+  },
+  {
+   "file": "detainee_6.png",
+   "kind": "bust",
+   "w": 331,
+   "h": 421,
+   "foot": null
+  },
+  {
+   "file": "detainee_7.png",
+   "kind": "bust",
+   "w": 341,
+   "h": 421,
+   "foot": null
+  }
+ ]
+}
