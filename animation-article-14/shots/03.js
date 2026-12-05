@@ -33,6 +33,7 @@ function buildS3() {
   foliage(g, hx + 60, top + 60, 90, R, ['#b5577a', '#c46e8c', '#7e9a5b', '#a14a6b']);
   foliage(g, hx + hw - 40, top + 110, 70, R, ['#b5577a', '#c46e8c', '#7e9a5b']);
   for (const px of [hx + 250, hx + 560]) { wash(g, [[px - 34, BASE3 - 70], [px + 34, BASE3 - 70], [px + 24, BASE3], [px - 24, BASE3]], '#B5694F', R, { layers: 4, amt: 3, alpha: 0.4 }); foliage(g, px, BASE3 - 110, 55, R, ['#7E9A5B', '#5E7B45']); }
+  paintGali(g, R, ox, hx, hw, top);
   wash(g, rect(-20, BASE3 - 6, W + 440, 200), '#D3B795', R, { layers: 6, amt: 12, alpha: 0.26 });
   for (let k = 0; k < 160; k++) { const px = R() * (W + 400), py = BASE3 + 30 + R() * 160; line(g, px, py, px + 14 + R() * 26, py, INK, R, 1, 0.16); }
   grainOver(g, W + 400, H, 13);

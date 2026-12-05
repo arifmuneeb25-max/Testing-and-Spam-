@@ -47,17 +47,12 @@ function buildS1() {
   }
   // mid street: buildings and road, world x from -400
   S1.mid = mkCanvas(3200, H); g = S1.mid.getContext('2d');
-  const base = 880, pal = ['#E6C79A', '#D9A487', '#ECDDBF', '#E3C08D', '#D7B49B', '#E9D2AE'];
-  let x = 0, i = 0;
-  while (x < 3200) {
-    const w = 260 + R() * 170, h = 380 + R() * 190;
-    paintBuilding(g, x, base, w, h, pal[i % pal.length], R, { balcony: R() < 0.5, doorCol: R() < 0.5 ? '#7a5038' : '#4f6f6a' });
-    if (R() < 0.45) { foliage(g, x + w * (0.2 + R() * 0.6), base - h * 0.55, 60, R, ['#b5577a', '#c46e8c', '#7e9a5b']); } // bougainvillea
-    x += w + 6; i++;
-  }
+  const base = 880;
+  paintCampus(g, R, base);
   wash(g, rect(-20, base - 6, 3240, 230), '#D8C3A2', R, { layers: 6, amt: 14, alpha: 0.25 });
   wash(g, rect(-20, base - 6, 3240, 26), '#a88f70', R, { layers: 3, amt: 6, alpha: 0.18 });
   for (let k = 0; k < 260; k++) { const px = R() * 3200, py = base + 30 + R() * 190; line(g, px, py, px + 14 + R() * 26, py + (R() - 0.5) * 3, INK, R, 1, 0.18); }
+  paintCampusFront(g, R, base);
   grainOver(g, 3200, H, 5);
   // tree
   S1.tree = mkCanvas(800, 900); g = S1.tree.getContext('2d');
@@ -85,7 +80,7 @@ function scene1(ctx, t) {
   ctx.save(); camera(ctx, cx, cy, z);
   ctx.drawImage(S1.mid, -400, 0);
   // tree with sway
-  ctx.save(); ctx.translate(1960, 880); ctx.rotate(0.012 * Math.sin(t * 0.9)); ctx.drawImage(S1.tree, -400, -900); ctx.restore();
+  ctx.save(); ctx.translate(2380, 880); ctx.rotate(0.012 * Math.sin(t * 0.9)); ctx.drawImage(S1.tree, -400, -900); ctx.restore();
   // characters (feet on y 975)
   const fy = 1000, s = 0.8;
   const sk = ramp(t, 8.3, 9.6), sx = lerp(-260, 1000, easeOut(sk));

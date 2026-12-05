@@ -8,6 +8,7 @@ function buildS5() {
   S5.far = mkCanvas(W + 500, 700); g = S5.far.getContext('2d');
   for (let x = 0; x < W + 500; x += 120 + R() * 110) { const h = 150 + R() * 190, w = 110 + R() * 140; wash(g, rect(x, 690 - h, w, h + 30), '#d9ab8e', R, { layers: 3, amt: 8, alpha: 0.2 });
     if (R() < 0.3) wash(g, circlePts(x + w / 2, 690 - h, w * 0.34, 20), '#d29f84', R, { layers: 3, amt: 6, alpha: 0.2 }); }
+  paintMosque(g, R, 560, 520);
   S5.mid = mkCanvas(W + 400, H); g = S5.mid.getContext('2d');
   let x = 0; const pal = ['#ECDDBF', '#E3C08D', '#E6C79A', '#D9A487'];
   for (let i = 0; x < W + 400; i++) { const w = 300 + R() * 160, h = 260 + R() * 130; paintBuilding(g, x, 860, w, h, pal[i % 4], R, { balcony: R() < 0.4 }); if (R() < 0.6) foliage(g, x + w * 0.5, 860 - h * 0.7, 55, R, ['#b5577a', '#c46e8c', '#7e9a5b']); x += w + 8; }
@@ -27,8 +28,11 @@ function scene5(ctx, t) {
   ctx.save(); const cg = ctx.createRadialGradient(960, sy, 60, 960, sy, 520); cg.addColorStop(0, 'rgba(255,236,190,0.95)'); cg.addColorStop(0.3, 'rgba(255,214,150,0.5)'); cg.addColorStop(1, 'rgba(255,214,150,0)');
   ctx.fillStyle = cg; ctx.fillRect(400, sy - 520, 1120, 1040); ctx.fillStyle = '#FFEFC9'; ctx.beginPath(); ctx.arc(960, sy, 110 + 3 * Math.sin(t * 2), 0, 6.283); ctx.fill(); ctx.restore();
   birds(ctx, t, 9, 6, 150);
+  kite(ctx, 260 + 20 * Math.sin(t * 0.4), 170 + 12 * Math.sin(t * 0.7), 34, '#B5577A', t, 0);
+  kite(ctx, 1700 + 16 * Math.sin(t * 0.5 + 1), 120 + 10 * Math.sin(t * 0.8), 28, '#E2B04F', t, 2);
   ctx.save(); camera(ctx, cx * 0.4, cy * 0.4, 1 + (z - 1) * 0.4); ctx.drawImage(S5.far, -250, 250); ctx.restore();
   ctx.save(); camera(ctx, cx, cy, z); ctx.drawImage(S5.mid, -200, 0);
+  waveFlag(ctx, 70, 380, 110, 74, t, 640);
   ROW.forEach((key, i) => {
     const p0 = 50.6 + i * 0.3, k = ramp(t, p0, p0 + 0.55); if (k <= 0) return;
     body(ctx, key, 250 + i * 237, 1022, 0.6, t, { popY: Math.max(0.02, easeBack(k)), phase: i * 0.9 });

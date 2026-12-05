@@ -22,6 +22,7 @@ function buildS4() {
   wash(g, [[tx + 90, ty - 6], [tx + 230, ty - 12], [tx + 240, ty], [tx + 96, ty + 4]], '#f3eee0', R, { layers: 3, amt: 2, alpha: 0.7 });
   wash(g, rect(tx + 330, ty - 50, 44, 50), '#d9d2c2', R, { layers: 3, amt: 2, alpha: 0.6 });
   pencil(g, rect(tx, ty, 470, 28), INK, R, 2, true, 0.5);
+  paintStation(g, R);
   grainOver(g, W + 300, H + 200, 17);
 }
 
@@ -30,6 +31,7 @@ function scene4(ctx, t) {
   const z = 1.02 + 0.05 * ramp(t, 36.95, 44) + 0.005 * Math.sin(t * 0.8), cx = 15 * Math.sin(t * 0.35), cy = 6 * Math.sin(t * 0.5);
   ctx.save(); camera(ctx, cx, cy, z);
   ctx.drawImage(S4.room, -150, -100);
+  wallClock(ctx, 1230, 350, t);
   // light shaft from the window, with dust in it
   ctx.save(); ctx.globalCompositeOperation = 'screen';
   const sg = ctx.createLinearGradient(400, 280, 700, 1000); sg.addColorStop(0, 'rgba(255,246,220,0.30)'); sg.addColorStop(1, 'rgba(255,246,220,0)');

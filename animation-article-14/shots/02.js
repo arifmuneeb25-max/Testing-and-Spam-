@@ -15,6 +15,7 @@ function buildS2() {
   S2.wall = mkCanvas(W + 300, H + 200); g = S2.wall.getContext('2d');
   vgrad(g, 0, 0, W + 300, H + 200, [[0, '#F1DCBA'], [0.7, '#EBD2AA'], [1, '#E2C397']]);
   for (let i = 0; i < 18; i++) wash(g, circlePts(R() * (W + 300), R() * 700, 120 + R() * 200, 20, R, 0.3), '#f7e9d0', R, { layers: 2, amt: 20, alpha: 0.12 });
+  paintLibrary(g, R);
   // desk
   wash(g, rect(-20, 860, W + 340, 360), '#8B6248', R, { layers: 6, amt: 10, alpha: 0.28 });
   wash(g, rect(-20, 860, W + 340, 20), '#6d4a36', R, { layers: 3, amt: 4, alpha: 0.35 });
@@ -93,6 +94,7 @@ function scene2(ctx, t) {
   urdu(ctx, 'ناقابلِ پامالی ہے', px, top + 600, 60, t, 19.3, { dur: 1.0, color: '#7E2E3C' });
   if (t > 20.3) { ctx.save(); ctx.strokeStyle = '#C99A3B'; ctx.lineWidth = 4; ctx.lineCap = 'round'; ctx.globalAlpha = 0.85; const k = easeOut(ramp(t, 20.3, 21.0)); ctx.beginPath();
     for (let i = 0; i <= 30 * k; i++) { const x = px + 190 - i * 12.7, y = top + 655 + 4 * Math.sin(i * 0.7); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ctx.restore(); }
+  waveFlag(ctx, 1640, 560, 150, 100, t, 300);
   motes(ctx, t, 44, 55, '#ffe7a8', [300, 80, 1400, 820], 2.6);
   ctx.restore();
 }
