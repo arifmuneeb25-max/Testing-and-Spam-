@@ -24,12 +24,12 @@ SHOTS = [
     (6, 'Iced caramel latte', 'A', 243, 297, 'right', 'full +2 interpolated frames (speed 96.5%)'),
     (7, 'Park, plastic water bottle', 'B', 278, 312, 'snap-out', 'head -1 (B277)'),
     (8, 'Frosted glass bottle', 'B', 313, 346, 'right', 'tail -13 (B347-359)'),
-    (9, 'Dented old car', 'B', 363, 396, 'snap-out', 'head -3 (B360-362)'),
-    (10, 'Cream vintage convertible', 'B', 397, 430, 'right', 'tail -13 (B431-443)'),
+    (9, 'Dented old car (clip A)', 'A', 367, 398, 'snap-out', 'full +2 interpolated frames (speed 94%)'),
+    (10, 'Cream vintage convertible (clip A)', 'A', 399, 429, 'right', 'full +3 interpolated frames (speed 91%)'),
     (11, 'Grey office', 'B', 445, 479, 'snap-out', 'head -1 (B444)'),
     (12, 'Rooftop party, curly hair, her smile', 'A', 474, 518, 'end', 'tail -10 (A519-528)'),
 ]
-INTERP_AFTER = [265, 281]           # shot 6: midpoint frame inserted after these A frames
+INTERP = {6: [265, 281], 9: [385, 393], 10: [402, 405, 408]}   # midpoint frame inserted after these source frames
 CUT_BEATS = [0, 3, 6, 9, 12, 17, 20, 23, 26, 29, 32]   # cut k (shot k -> k+1), beats from groove downbeat
 END_BEAT = 36
 SNAP_CUTS = {1, 5, 7, 9, 11}
@@ -40,7 +40,7 @@ def frames_of(shot):
     fr = []
     for f in range(a, b + 1):
         fr.append((clip, f))
-        if n == 6 and f in INTERP_AFTER:
+        if f in INTERP.get(n, []):
             fr.append((clip, f + 0.5))
     return fr
 
@@ -117,13 +117,14 @@ def write_edl():
 
 
 # ---------------- frame sources ----------------
-def interp_frame(f):
+def interp_frame(f, clip='A'):
     """midpoint between A f and f+1 via minterpolate (yuv domain), returned through the common RGB path"""
     a = int(f)
     vf = (f"select='between(n,{a - 3},{a + 4})',setpts=N/24/TB,"
           "minterpolate=fps=48:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none,select='eq(n,7)',"
           "scale=in_color_matrix=bt709:in_range=tv:out_range=pc:flags=accurate_rnd+full_chroma_int+bicubic,format=rgb48le")
-    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', G.SRC['A'], '-vf', vf, '-vsync', '0', '-frames:v', '1',
+    vf = G.PRE[clip] + vf
+    raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', G.SRC[clip], '-vf', vf, '-vsync', '0', '-frames:v', '1',
                           '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.uint16).reshape(G.H, G.W, 3).astype(np.float32) / 65535.0
 
@@ -149,8 +150,8 @@ def timeline_frames():
         n, _, clip, a, b, *_ = s
         for f, img in stream(clip, a, b):
             yield i, n, clip, f, img; i += 1
-            if n == 6 and f in INTERP_AFTER:
-                yield i, n, clip, f + 0.5, interp_frame(f); i += 1
+            if f in INTERP.get(n, []):
+                yield i, n, clip, f + 0.5, interp_frame(f, clip); i += 1
     assert i == NFR
 
 
@@ -191,7 +192,7 @@ def build_audio():
         s0 = a / FPS - pre
         s1 = (b + 1) / FPS + post
         piece = src[int(round(s0 * SR)):int(round(s1 * SR))].copy()
-        if n == 6:   # 55 source frames played over 57: stretch ambience to match (pitch kept)
+        if n in INTERP:   # source frames played over a few more frames: stretch ambience to match (pitch kept)
             want = int(round((tl1 - tl0 + pre + post) * SR))
             tmp_in, tmp_out = 'work/_s6in.wav', 'work/_s6out.wav'
             sf.write(tmp_in, piece, SR)

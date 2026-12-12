@@ -99,7 +99,7 @@ def build_audio():
         pre = 0 if n == 1 else XF / 2; post = XF / 2
         s0, s1 = a / FPS - pre, (b + 1) / FPS + post
         piece = src[int(round(s0 * SR)):int(round(s1 * SR))].copy()
-        if n == 6:
+        if n in B.INTERP:
             want = int(round((tl1 - tl0 + pre + post) * SR))
             sf.write('work/_s6in.wav', piece, SR)
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', 'work/_s6in.wav', '-af', f'atempo={len(piece) / want:.6f}', 'work/_s6out.wav'], check=True)
