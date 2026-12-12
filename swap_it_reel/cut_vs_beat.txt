@@ -1,0 +1,18 @@
+CUT vs BEAT  (timeline seconds; beat = kick attack, 126.0 BPM, beat 0 = groove downbeat)
+
+cut    type       TL frame  cut time  beat#  bar.beat  beat time    offset
+1->2   SNAP             79     3.292      0       1.1      3.292     +0.0ms
+2->3   location        113     4.708      3       1.4      4.720    -11.9ms
+3->4   location        148     6.167      6       2.3      6.149    +17.9ms
+4->5   location        182     7.583      9       3.2      7.577     +6.0ms
+5->6   SNAP            216     9.000     12       4.1      9.006     -6.0ms
+6->7   location        273    11.375     17       5.2     11.387    -11.9ms
+7->8   SNAP            308    12.833     20       6.1     12.815    +17.9ms
+8->9   location        342    14.250     23       6.4     14.244     +6.0ms
+9->10  SNAP            376    15.667     26       7.3     15.673     -6.0ms
+10->11 location        410    17.083     29       8.2     17.101    -17.9ms
+11->12 SNAP            445    18.542     32       9.1     18.530    +11.9ms
+END    end             490    20.417     36      10.1     20.435    -17.9ms
+
+24 fps quantises cuts to 41.7 ms steps, so +-20.8 ms is the tightest possible on a 126 BPM grid.
+Bar.beat x.1 = downbeat. Cut 11->12 (party) = bar 9 downbeat = the drop.

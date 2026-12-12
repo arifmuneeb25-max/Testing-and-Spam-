@@ -1,0 +1,26 @@
+SWAP IT REEL  EDL  (24 fps, frame numbers are 0-based source frame indices)
+CLIP A = openart-cgt-20261212221240-bwl6a_1797085097479_1dbff3c7.mp4  (HEVC 10-bit, 529 frames)
+CLIP B = eb972eb8f9404c909bed5c68920ae03b-generated-metadata.mp4  (H.264 8-bit, 529 frames)
+MUSIC  = Swap It.mp3  (126.0 BPM measured, starts at timeline 1.357 s, music 1.935 s = groove downbeat)
+
+ #  shot                                  clip  src in src out  src TC in-out   TL in TL out  TL TC in    TL TC out    frames  trim
+ 1  Outfit wrong: winter coat, hot street A          0      78  00:00-03:07         0     78  00:00:00:00 00:00:03:07      79  full
+ 2  Outfit right: floral sundress         A         79     112  03:07-04:17        79    112  00:00:03:07 00:00:04:17      34  tail -4 (A113-116)
+ 3  Rain crosswalk                        A        117     151  04:21-06:08       113    147  00:00:04:17 00:00:06:04      35  full
+ 4  Seaside promenade                     A        152     185  06:08-07:18       148    181  00:00:06:04 00:00:07:14      34  tail -4 (A186-189)
+ 5  Cafe, tiny black coffee               A        209     242  08:17-10:03       182    215  00:00:07:14 00:00:09:00      34  head -19 (A190-208)
+ 6  Iced caramel latte                    A        243     297  10:03-12:10       216    272  00:00:09:00 00:00:11:09      57  full +2 interpolated frames (speed 96.5%)
+ 7  Park, plastic water bottle            B        278     312  11:14-13:01       273    307  00:00:11:09 00:00:12:20      35  head -1 (B277)
+ 8  Frosted glass bottle                  B        313     346  13:01-14:11       308    341  00:00:12:20 00:00:14:06      34  tail -13 (B347-359)
+ 9  Dented old car                        B        363     396  15:03-16:13       342    375  00:00:14:06 00:00:15:16      34  head -3 (B360-362)
+10  Cream vintage convertible             B        397     430  16:13-17:23       376    409  00:00:15:16 00:00:17:02      34  tail -13 (B431-443)
+11  Grey office                           B        445     479  18:13-20:00       410    444  00:00:17:02 00:00:18:13      35  head -1 (B444)
+12  Rooftop party, her smile              B        480     524  20:00-21:21       445    489  00:00:18:13 00:00:20:10      45  tail -4 (B525-528)
+
+Shot 6 timeline order: A243..A265, I(265|266), A266..A281, I(281|282), A282..A297
+  I = motion-compensated midpoint frame (ffmpeg minterpolate mci); no source frame is repeated.
+Total: 490 frames = 20.417 s. All cuts are hard cuts.
+
+Cut frames (first frame of the new shot) as found in the sources:
+  A: 79, 117, 152, 190, 243, 298(park, not used: switch to B)   B: 277, 313, 360, 397, 444, 480
+  Every boundary is a single-frame hard cut in the source; no blend or flash frames found.

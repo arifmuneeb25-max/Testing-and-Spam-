@@ -1,0 +1,30 @@
+SWAP IT reel: build notes
+
+Final: SwapIt_reel_9x16_1080x1920_24fps.mp4
+  H.264 High, 1080x1920, 24 fps, yuv420p, BT.709 (primaries/transfer/matrix), tv range, CRF 16 (tune grain), faststart.
+  AAC LC 320 kbps, 48 kHz stereo. 490 frames = 20.417 s. Integrated -14.0 LUFS, true peak -1.5 dBTP, LRA 3.0 LU.
+
+Music: measured 126.0 BPM (not 120). Beat = 0.4762 s. Music starts at timeline 1.357 s so its groove downbeat
+  (music 1.935 s, kick enters after the a cappella "swap it" pickup) lands on snap cut 1>2. The drop (music 17.17 s,
+  full groove + bass after the breakdown) is exactly 32 beats later and lands on snap cut 11>12, the party reveal.
+  Music tails out over the final beat into the bar-10 downbeat, where the picture ends.
+
+Deviations from brief:
+  - Shot 6 (latte) needed 57 frames, source has 55. Only fix that keeps every snap on a strong beat: 3.5% slower,
+    done by inserting 2 motion-interpolated midpoint frames (after A265 and A281). No frame is repeated.
+  - Length 20.42 s, under the 21-23 s target. Max possible with these sources and this music map is 20.58 s
+    (shot 1 is only 79 frames, shot 12 only 49, the groove-to-drop distance is fixed at 32 beats).
+  - Snap cut 9>10 is on beat 3 (strong) rather than a downbeat; the frame budget makes a downbeat impossible there.
+  - CLIP B "converted to BT.709" by reinterpretation (retag), not by an sRGB->709 transfer-curve conversion: the
+    pixels were authored for display as-is, and a curve conversion lifts B's mids/shadows further away from A.
+
+Audio: clip ambience at music -18 LU with 3-frame equal-power crossfades at every cut. The native snaps near the five
+  snap cuts were 10 to 124 ms off the beat, so they are ducked 30 dB and her own clean snap (CLIP A 3.260 s) is
+  placed with its peak on the kick at each snap cut, 9 dB over the music's 2-10 kHz band.
+
+Colour: B matched to A (sat x0.74, black point down, skin/upper mids gamma 1.02, highlights -3%, half the green cast
+  removed). Then one look on everything: luma highlight shoulder from 0.80, chroma eased into highlights, fine
+  luma-weighted grain. Switch point TL272|TL273 signalstats: sat 6.6|11.9 (grass), Y avg 106.8|111.5.
+
+Scripts: scripts/build.py (edl|audio|stills|render), grade.py, verify.py. Run from a folder holding src/v1.mp4 (A),
+  src/v2.mp4 (B), and work/{A_aud,B_aud,music}.wav extracted at 48 kHz.
