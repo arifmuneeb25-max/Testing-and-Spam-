@@ -1,0 +1,12 @@
+SWAP IT film (28.04 s, 673 frames, 1080x1920, 24 fps, H.264 High, BT.709, AAC 48 kHz, faststart)
+
+TL frames   part
+  0-489     Swap It reel (unchanged edit, see swap_it_reel/EDL)
+490-538     clip C  src 17-65   "Whatever's wrong in your shot, swap it."
+539-569     clip C  src 78-108  "Swap it on OpenArt." + smile hold   (0.75 s lead-in, 0.7 s gap and tail silence removed)
+570-672     UI graphic, re-timed 6.0 s -> 4.29 s (about 1.4x), starts on beat 43
+Clicks on song beats 44 / 46 / 48 (TL 582 / 605 / 628), @image1 chip on beat 51 (TL 662), ends on the bar-14 downbeat.
+
+Audio: song runs under everything. Full level in the reel, ducked 16 dB under her voice in clip C,
+-7 dB behind the UI sounds, tails out over the last beat. Whole film -14.0 LUFS, true peak -1.5 dBTP.
+Clip C grade: same look + grain as the reel, tiny luma trim to match A's party shot. UI frames stay clean (no grain).
