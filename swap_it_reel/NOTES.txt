@@ -2,7 +2,7 @@ SWAP IT reel: build notes
 
 Final: SwapIt_reel_9x16_1080x1920_24fps.mp4
   H.264 High, 1080x1920, 24 fps, yuv420p, BT.709 (primaries/transfer/matrix), tv range, CRF 16 (tune grain), faststart.
-  AAC LC 320 kbps, 48 kHz stereo. 490 frames = 20.417 s. Integrated -14.0 LUFS, true peak -1.5 dBTP, LRA 3.0 LU.
+  AAC LC 320 kbps, 48 kHz stereo. 490 frames = 20.417 s. Integrated -14.0 LUFS, true peak -1.4 dBTP, LRA 3.0 LU.
 
 Music: measured 126.0 BPM (not 120). Beat = 0.4762 s. Music starts at timeline 1.357 s so its groove downbeat
   (music 1.935 s, kick enters after the a cappella "swap it" pickup) lands on snap cut 1>2. The drop (music 17.17 s,
@@ -10,6 +10,8 @@ Music: measured 126.0 BPM (not 120). Beat = 0.4762 s. Music starts at timeline 1
   Music tails out over the final beat into the bar-10 downbeat, where the picture ends.
 
 Deviations from brief:
+  - Party (shot 12) taken from CLIP A (A474-518, curly hair) on request, replacing B480-524. This adds a second clip
+    switch (B>A at the snap cut 11>12); timing, beat and drop are unchanged.
   - Shot 6 (latte) needed 57 frames, source has 55. Only fix that keeps every snap on a strong beat: 3.5% slower,
     done by inserting 2 motion-interpolated midpoint frames (after A265 and A281). No frame is repeated.
   - Length 20.42 s, under the 21-23 s target. Max possible with these sources and this music map is 20.58 s

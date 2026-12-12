@@ -27,7 +27,7 @@ SHOTS = [
     (9, 'Dented old car', 'B', 363, 396, 'snap-out', 'head -3 (B360-362)'),
     (10, 'Cream vintage convertible', 'B', 397, 430, 'right', 'tail -13 (B431-443)'),
     (11, 'Grey office', 'B', 445, 479, 'snap-out', 'head -1 (B444)'),
-    (12, 'Rooftop party, her smile', 'B', 480, 524, 'end', 'tail -4 (B525-528)'),
+    (12, 'Rooftop party, curly hair, her smile', 'A', 474, 518, 'end', 'tail -10 (A519-528)'),
 ]
 INTERP_AFTER = [265, 281]           # shot 6: midpoint frame inserted after these A frames
 CUT_BEATS = [0, 3, 6, 9, 12, 17, 20, 23, 26, 29, 32]   # cut k (shot k -> k+1), beats from groove downbeat
@@ -93,7 +93,8 @@ def write_edl():
     L.append(f'Total: {NFR} frames = {DUR:.3f} s. All cuts are hard cuts.')
     L.append('')
     L.append('Cut frames (first frame of the new shot) as found in the sources:')
-    L.append('  A: 79, 117, 152, 190, 243, 298(park, not used: switch to B)   B: 277, 313, 360, 397, 444, 480')
+    L.append('  A: 79, 117, 152, 190, 243, 298(park, not used), 474(party)   B: 277, 313, 360, 397, 444, 480(party, not used)')
+    L.append('  Clip switches: A>B at cut 6>7, B>A at cut 11>12 (party taken from CLIP A, curly hair).')
     L.append('  Every boundary is a single-frame hard cut in the source; no blend or flash frames found.')
     open(f'{OUT}/EDL_swap_it_reel.txt', 'w').write('\n'.join(L) + '\n')
 

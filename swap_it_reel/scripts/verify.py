@@ -38,7 +38,7 @@ for k in range(11):
 r,cc=divmod(11,cols); x=30+cc*cw; y=70+r*ch
 endf=subprocess.run(['ffmpeg','-v','error','-i',F,'-vf',f"select='eq(n,{len(f)-1})',scale=270:480",'-vsync','0','-pix_fmt','rgb24','-f','rawvideo','-'],capture_output=True).stdout
 S.paste(Image.fromarray(np.frombuffer(endf,np.uint8).reshape(480,270,3)),(x,y+46))
-d0.text((x,y),f"END  TL {len(f)-1} last frame  beat 36 downbeat",fill=(200,200,200),font=font); d0.text((x,y+22),"B524, her smile",fill=(150,150,150),font=font)
+d0.text((x,y),f"END  TL {len(f)-1} last frame  beat 36 downbeat",fill=(200,200,200),font=font); d0.text((x,y+22),"A518, her smile",fill=(150,150,150),font=font)
 S.save(f'{B.OUT}/contact_sheet_cuts.jpg',quality=92)
 # switch-point stats from the final
 def ss(n):
