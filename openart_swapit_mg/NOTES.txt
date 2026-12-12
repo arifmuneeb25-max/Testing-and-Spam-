@@ -1,0 +1,29 @@
+OpenArt Swap It: UI motion graphic (6 s, 9:16)
+
+Final: OpenArt_SwapIt_UI_motion_9x16_1080x1920_24fps.mp4
+  H.264 High, 1080x1920, 24 fps, 144 frames, yuv420p, BT.709, CRF 16, AAC 320k setting 48 kHz stereo, faststart.
+Sound stem: SwapIt_UI_sfx_stem.wav (24-bit 48 kHz). The MP4 carries the same SFX as its mixed track (no music supplied).
+  Clicks at 1.000 / 2.000 / 3.500 s (-14 dBFS peak), brush swish 2.6-3.3 s (-26, pans left to right),
+  37 typing ticks 4.3-5.3 s (~-27), pop at 5.400 s (-18). Integrated -36.8 LUFS: built to sit under music.
+
+Layers (layers/, RGBA PNG at 100% source pixels, world positions in layers.json):
+  s1_logo_openart, s1_tools_panel_clean (+ _original), s2_title_card, s2_player_panel_base (+ _original),
+  s2_brush_popover, s2_hint_text, s3_selection_overlay, s3_player_panel_selected, s3_add_selection_pill,
+  s3_swap_with_card, s3_prompt_card_blank (+ _original), s3_image1_chip, alt_s2_logo_openart_white (unused).
+
+Measured, not guessed:
+  SHOT 3 = SHOT 2 shifted up 349 px (zero residual outside the selection).
+  Selection tint = #FA23C1 at 30% over the video (fit error 0.24 levels); outline #FA23C1.
+  Highlight #FA23C1, 4 px, radius 28. Typed text: Inter 29.5 px = same width (543 px) and height as the original line.
+  Scale: scene 1 0.925 -> 0.962 (104%), scene 2 0.87, scene 3 1.00 (115%, exactly 100% source pixels), scene 4 0.86 -> 0.885.
+
+Deviations:
+  - SHOT 1 logo is grey because the modal overlay dims the page behind the menu. Used as briefed; the white
+    SHOT 2 logo is included as alt_s2_logo_openart_white.png.
+  - The floating assets button (folder icon + green ring) was removed from the title card and from the SHOT 3
+    player layer. A small ">" chevron that sat inside that translucent button went with it.
+  - Under the popover, the video is rebuilt from SHOT 3 by removing the measured 30% tint, so the popover can fade
+    off clean before the selection paints over it.
+  - Outline and tint reveal together along one brush stroke (arm to head), not by tracing the outline perimeter.
+  - Pill only, as listed; the "Selected objects" label beside it in SHOT 3 is not used.
+  - Rendered twice: the first render had a one-frame caret jump before the @image1 chip appeared.

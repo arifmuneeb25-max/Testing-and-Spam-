@@ -1,0 +1,203 @@
+{
+ "s1_logo_openart": {
+  "x": 98,
+  "y": 328,
+  "w": 232,
+  "h": 52,
+  "scene": 1,
+  "note": "from SHOT 1 (dimmed by the modal overlay)"
+ },
+ "alt_s2_logo_openart_white": {
+  "x": 98,
+  "y": 328,
+  "w": 232,
+  "h": 52,
+  "scene": 0,
+  "note": "alternate, not used"
+ },
+ "s1_tools_panel_original": {
+  "x": 44,
+  "y": 561,
+  "w": 993,
+  "h": 1580,
+  "scene": 0,
+  "note": "with the original pink highlight on Text to Video"
+ },
+ "s1_tools_panel_clean": {
+  "x": 44,
+  "y": 561,
+  "w": 993,
+  "h": 1580,
+  "scene": 1,
+  "note": "pink highlight painted out with the row background"
+ },
+ "_highlight": {
+  "pink": "#FA23C1",
+  "stroke": 4,
+  "radius": 28.0,
+  "textToVideo": [
+   64,
+   768,
+   1015,
+   957
+  ],
+  "swapIt": [
+   64,
+   1168,
+   1015,
+   1357
+  ],
+  "residual_pink_px": 2200
+ },
+ "s2_title_card": {
+  "x": 20,
+  "y": 410,
+  "w": 1041,
+  "h": 156,
+  "scene": 2,
+  "note": "floating assets button removed"
+ },
+ "s2_player_panel_original": {
+  "x": 20,
+  "y": 605,
+  "w": 1041,
+  "h": 957,
+  "scene": 0,
+  "note": "as captured: popover open, hint text"
+ },
+ "s2_brush_popover": {
+  "x": 171,
+  "y": 853,
+  "w": 462,
+  "h": 111,
+  "scene": 2,
+  "note": ""
+ },
+ "s2_hint_text": {
+  "x": 34,
+  "y": 1434,
+  "w": 1012,
+  "h": 117,
+  "scene": 2,
+  "note": "opaque on card colour #1A1C1E"
+ },
+ "s2_player_panel_base": {
+  "x": 20,
+  "y": 605,
+  "w": 1041,
+  "h": 957,
+  "scene": 2,
+  "note": "popover + hint removed; video under popover rebuilt from SHOT 3 (un-tinted)"
+ },
+ "s3_selection_overlay": {
+  "x": 164,
+  "y": 814,
+  "w": 863,
+  "h": 548,
+  "scene": 3,
+  "note": "pink outline + purple tint, aligned to SHOT 2 (SHOT3 y + 349)"
+ },
+ "s3_player_panel_selected": {
+  "x": 20,
+  "y": 759,
+  "w": 1041,
+  "h": 803,
+  "scene": 0,
+  "note": "reference layer; floating button removed"
+ },
+ "s3_add_selection_pill": {
+  "x": 481,
+  "y": 1443,
+  "w": 549,
+  "h": 98,
+  "scene": 3,
+  "note": ""
+ },
+ "_add_button_world": [
+  968,
+  1491
+ ],
+ "s3_swap_with_card": {
+  "x": 20,
+  "y": 1582,
+  "w": 1041,
+  "h": 284,
+  "scene": 4,
+  "note": ""
+ },
+ "s3_prompt_card_original": {
+  "x": 20,
+  "y": 1885,
+  "w": 1041,
+  "h": 366,
+  "scene": 0,
+  "note": ""
+ },
+ "s3_prompt_card_blank": {
+  "x": 20,
+  "y": 1885,
+  "w": 1041,
+  "h": 366,
+  "scene": 4,
+  "note": "prompt text and chip painted out with box colour"
+ },
+ "s3_image1_chip": {
+  "x": 615,
+  "y": 2053,
+  "w": 225,
+  "h": 45,
+  "scene": 4,
+  "note": ""
+ },
+ "_prompt_text": {
+  "x0": 65,
+  "x1": 607,
+  "top": 1712,
+  "bottom": 1740,
+  "colour": [
+   216.0,
+   217.0,
+   218.0
+  ],
+  "box_bg": [
+   16.0,
+   17.0,
+   18.0
+  ],
+  "chip_gap": 10
+ },
+ "_radii": {
+  "panel": 36.0,
+  "title": 48.0,
+  "video": 38.0,
+  "popover": 26.0,
+  "s3panel": 38.0,
+  "pill": 28.0,
+  "swap": 38.0,
+  "prompt": 38.0,
+  "highlight": 28.0
+ },
+ "_tint_fit": {
+  "coef": [
+   [
+    0.6978,
+    76.1026
+   ],
+   [
+    0.6986,
+    10.9532
+   ],
+   [
+    0.698,
+    59.0274
+   ]
+  ],
+  "mean_abs_err": 0.24
+ },
+ "_text_bbox_painted": [
+  65,
+  1707,
+  838,
+  1745
+ ]
+}
