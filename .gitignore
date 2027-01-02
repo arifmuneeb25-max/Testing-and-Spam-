@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 endcard/frames/
+
+# Film agent projects: briefs, faces and client work stay out of this public repo
+films/
